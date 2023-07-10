@@ -32,7 +32,7 @@
 
 subscribers.js 的核心实现实际上主要是3个方法：emit()、on() 和 off()。
 
-## emit() 方法
+### emit() 方法
 
 emit() 方法用于发布或者广播事件，包含特定的主题 topic 和需要传递给订阅者的数据。
 
@@ -98,7 +98,7 @@ export default emit
 
 ```
 
-## on() 方法
+### on() 方法
 
 on() 方法用于订阅事件特定的主题 topic 事件，并指定触发 topic 事件时回调函数处理器。
 
@@ -141,7 +141,7 @@ export default on
 
 ```
 
-## off() 方法
+### off() 方法
 
 off() 方法用于取消订阅主题 topic 事件。主题 topic 事件触发时，将不再执行任何业务逻辑。 
 
