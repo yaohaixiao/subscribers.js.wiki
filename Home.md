@@ -30,7 +30,7 @@
 
 ## subscribers.js 的核心实现
 
-subscribers.js 的核心实现实际上主要是3个方法：emit()、on() 和 off()。
+subscribers.js 的核心实现实际上主要是3个方法：emit()、on() 和 off()，分别用于发布、订阅和取消订阅。
 
 ### emit() 方法
 
