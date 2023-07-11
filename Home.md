@@ -41,7 +41,7 @@ _subscribers 属性（对象）是专门用来存储订阅者信息的，它的�
 实际存储数据示例如下：
 
 ```js
-{
+_subscribers = {
      // 以 topic 主题名称作为 topicName 的实际属性名
      'scrooll:to:method': [
          // 一个 topic 主题下会有多个不同的订阅者信息 
