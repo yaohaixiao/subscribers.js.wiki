@@ -32,6 +32,50 @@
 
 subscribers.js 的核心实现实际上主要是3个方法：emit()、on() 和 off()，分别用于发布、订阅和取消订阅。
 
+### _subscribers 属性
+
+_subscribers 属性（对象）是专门用来存储订阅者信息的，它的数据模型很简单，如下图：
+
+![data-mode.png](https://yaohaixiao.github.io/subscribers.js/img/data-mode.png)
+
+实际存储数据示例如下：
+
+```js
+{
+     // 以 topic 主题名称作为 topicName 的实际属性名
+     'scrooll:to:method': [
+         // 一个 topic 主题下会有多个不同的订阅者信息 
+         {
+           topic: 'scroll:to:method',
+           // callback 是接收到 topic 主题事件后的处理器函数
+           callback: () => {
+             // scroll the page to position
+           },
+           // 每个订阅者都有一个 token 属性，
+           // 作为自己的唯一身份标识
+           token: 'guid-1'
+         },
+         {
+           topic: 'scroll:to:method',
+           callback: () => {
+             // scroll the page to position
+           },
+           token: 'guid-2'
+         }
+     ],
+     'sync:anchor': [
+         {
+             topic: 'sync:anchor',
+             callback: () => {
+                // hightlight clicked anchor
+             },
+            token: 'guid-3'
+         }
+     ]
+}
+
+```
+
 ### emit() 方法
 
 emit() 方法用于发布或者广播事件，包含特定的主题 topic 和需要传递给订阅者的数据。
